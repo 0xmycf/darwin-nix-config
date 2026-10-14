@@ -12,7 +12,7 @@
   "linearmouse"
   "obsidian"
 
-  "raycast"
+  "abue-ammar/tinycast/tinycast"
 
   "intellij-idea"
   # "webstorm"

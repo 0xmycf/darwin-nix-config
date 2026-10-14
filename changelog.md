@@ -1,5 +1,27 @@
 # What has changed
 
+## 2026-10-15
+
+### Changed
+- Updated the root `nixpkgs` pin and Home Manager together to match updated
+  nix-darwin: the renderer supports `--sidebar-depth`, and Fish completions
+  extract their generator from Fish 4.9.3 instead of using the removed file.
+  This also updates the normal nixpkgs package set. Evaluated the full system
+  derivation and verified Fish's script extraction; no build or activation ran.
+- Updated only the pinned `nix-darwin` input for Homebrew 7 compatibility.
+  Cleanup mode `"uninstall"` now generates `brew bundle --force-cleanup`
+  instead of the removed `--cleanup` flag. Evaluated the full system derivation
+  with submodules enabled; no build or activation was run.
+
+## 2026-10-14
+
+### Changed
+- Updated only `nix-homebrew` and its Homebrew source, from 5.1.14 to 7.0.4,
+  to support Tinycast's `postflight_steps.run`; declared the upstream tap's
+  trust for the newer Homebrew. No rebuild or activation was run.
+- Replaced the Raycast Homebrew cask with `abue-ammar/tinycast/tinycast`
+  and declared its upstream tap.
+
 ## 2026-10-12
 
 ### Added

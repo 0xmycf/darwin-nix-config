@@ -2,6 +2,8 @@
 # homebrew is still used for casks (gui)
 #
 {...}: {
+  nix-homebrew.trust.taps = ["abue-ammar/tinycast"];
+
   homebrew = {
     enable = true;
     global.autoUpdate = false;
@@ -10,7 +12,7 @@
     casks = import ./casks.nix;
     # app store apps
     masApps = import ./mas.nix;
-    taps = [];
+    taps = ["abue-ammar/tinycast"];
     brews = import ./brews.nix;
   };
 }
