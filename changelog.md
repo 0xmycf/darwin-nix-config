@@ -3,6 +3,9 @@
 ## 2026-10-15
 
 ### Added
+- An ignored `.local-notes/` directory convention for temporary reference and
+  migration documents, with repository guidance to keep these out of version
+  control while retaining maintained configuration documentation.
 - Codex CLI through Home Manager's `pkgs.codex` package.
 
 ### Changed
