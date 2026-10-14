@@ -21,7 +21,7 @@ in {
 
         src = pkgs.fetchzip {
           url = "https://mirrors.ctan.org/fonts/kpfonts-otf.zip";
-          hash = "sha256-DbekJ4tZaqeXB2oH0vNgJe1Dw3H8UnVPzwBWHbh4O3A=";
+          hash = "sha256-UJWLnnN4qlTriXwAO9frOKjxI3CR+2LaKq5y7zRed6I=";
         };
 
         installPhase = ''
