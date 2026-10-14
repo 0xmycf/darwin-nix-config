@@ -3,6 +3,11 @@
 ## 2026-10-15
 
 ### Changed
+- Made the VS Code/VSCodium setup optional and disabled it. Added editor selection,
+  individual toggles for all ten saved extensions, and an additional-extension
+  list. Settings, keybindings, snippets, and the editor's Node.js dependency are
+  conditional on the master toggle. Removed the rebuild script's unconditional
+  settings-helper step; preserved saved configuration and manual helpers.
 - Updated the root `nixpkgs` pin and Home Manager together to match updated
   nix-darwin: the renderer supports `--sidebar-depth`, and Fish completions
   extract their generator from Fish 4.9.3 instead of using the removed file.

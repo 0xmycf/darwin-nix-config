@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   imports = [
     ./neovim
     ./fish
@@ -8,6 +8,14 @@
     ./kitty.nix
     ./haskell.nix
   ];
+
+  # Saved editor setup; enabling this restores its selected extensions too.
+  my.vscode = {
+    enable = false;
+    editor = "vscodium"; # or "vscode"
+    # extensions."ms-python.python" = false;
+    # extraExtensions = with pkgs.vscode-extensions; [asvetliakov.vscode-neovim];
+  };
 
   programs.zoxide = {
     enable = true;

@@ -16,8 +16,6 @@
 # A rebuild script that commits on a successful build
 set -e
 
-source ./vscode.sh
-
 # Edit your config
 # $EDITOR configuration.nix
 
@@ -58,15 +56,6 @@ darwin-rebuild switch --flake .?submodules=1#Golden-Delicous || (cat darwin-swit
 
 # Get current generation metadata
 current=$(darwin-rebuild --list-generations | grep current)
-
-# fixVscode
-echo "Fixing vscode settings..."
-CODE=fixVscode
-if [[ "$CODE" -eq 1 ]]; then
-    echo "Moved an existing settings.json to a backup file next to it."
-fi
-echo "Done fixing vscode settings..."
-
 
 # Preserve the changeset description and record the successful generation.
 # jj commit finalizes @ and creates a fresh working-copy change on top.
