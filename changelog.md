@@ -2,6 +2,10 @@
 
 ## 2026-10-15
 
+### Removed
+- Unused language-server configuration, language snippets, file-pattern handling,
+  and the corresponding obsolete README installation note.
+
 ### Added
 - An ignored `.local-notes/` directory convention for temporary reference and
   migration documents, with repository guidance to keep these out of version

@@ -70,7 +70,6 @@ cmd("BufEnter") {
     "*.r",
     "*.rmd",
     "*.gleam",
-    "*.rkt",
     "*dart",
     "*.janet"
   },

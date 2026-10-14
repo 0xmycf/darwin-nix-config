@@ -31,7 +31,6 @@ local lsps = {
   ["solargraph"] = true,
   ["ocamllsp"] = true,
   ["ts_ls"] = true,
-  ["racket_langserver"] = true,
   ["crystalline"] = true,
   ["serve_d"] = true,
   ["sqls"] = true,
