@@ -78,7 +78,7 @@ in {
     ## lisp that for scripts (?)
     janet
     jpm # janet project manager
-    inputs.janet-lsp.packages.${pkgs.system}.default
+    inputs.janet-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     ## version control
     jujutsu

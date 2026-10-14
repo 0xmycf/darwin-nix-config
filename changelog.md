@@ -3,6 +3,9 @@
 ## 2026-10-15
 
 ### Changed
+- Run the post-switch generation lookup with `sudo`, since Nix locks the
+  root-owned system profile even when listing generations. Keep JJ operations
+  unprivileged. This avoids reporting a completed activation as a script failure.
 - Made the VS Code/VSCodium setup optional and disabled it. Added editor selection,
   individual toggles for all ten saved extensions, and an additional-extension
   list. Settings, keybindings, snippets, and the editor's Node.js dependency are

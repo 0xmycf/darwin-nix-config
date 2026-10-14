@@ -19,9 +19,13 @@ set -e
 # Edit your config
 # $EDITOR configuration.nix
 
-echo "deleting ~/.config/ghostty/config"
-
-mv ~/.config/ghostty/config ~/.config/ghostty/config.bak || echo "No ghostty config to backup, continuing..."
+ghostty_config="$HOME/.config/ghostty/config"
+ghostty_backup="$ghostty_config.bak"
+if [[ -e "$ghostty_backup" ]]; then
+    ghostty_backup="$ghostty_backup.$(date +%Y%m%d%H%M%S).$$"
+fi
+echo "Backing up $ghostty_config to $ghostty_backup"
+mv "$ghostty_config" "$ghostty_backup" || echo "No ghostty config to backup, continuing..."
 
 # cd to your config dir
 pushd ~/.config/nix-darwin/
@@ -52,10 +56,10 @@ jj --no-pager diff --git --context 0 'glob:**/*.nix'
 echo "Darwin-Nix Rebuilding..."
 
 # Rebuild, output simplified errors, log trackebacks
-darwin-rebuild switch --flake .?submodules=1#Golden-Delicous || (cat darwin-switch.log | grep --color error && exit 1)
+sudo darwin-rebuild switch --flake .?submodules=1#Golden-Delicous || (cat darwin-switch.log | grep --color error && exit 1)
 
-# Get current generation metadata
-current=$(darwin-rebuild --list-generations | grep current)
+# The system profile is root-owned; listing generations also takes its lock.
+current=$(sudo darwin-rebuild --list-generations | grep current)
 
 # Preserve the changeset description and record the successful generation.
 # jj commit finalizes @ and creates a fresh working-copy change on top.
