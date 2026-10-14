@@ -2,6 +2,9 @@
 
 ## 2026-10-15
 
+### Added
+- Codex CLI through Home Manager's `pkgs.codex` package.
+
 ### Changed
 - Run the post-switch generation lookup with `sudo`, since Nix locks the
   root-owned system profile even when listing generations. Keep JJ operations
