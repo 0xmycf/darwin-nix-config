@@ -16,7 +16,6 @@
   };
 in {
   home.packages = [
-    pkgs.codex
     teatimerNoHaddock
     (import gen-gitignore {inherit pkgs;}).gen-gitignore
   ];

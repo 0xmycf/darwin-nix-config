@@ -55,6 +55,7 @@ in {
     tldr
 
     llama-cpp
+    codex
 
     tree
     watchexec
