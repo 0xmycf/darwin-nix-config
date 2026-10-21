@@ -1,5 +1,23 @@
 # What has changed
 
+## 2026-10-21
+
+### Added
+- System-wide Nix curl and an explicit blacklist of four roots on compromised
+  eMudhra intermediate paths. Documented the managed trust store and its limits
+  in `SECURITY.md`.
+
+### Changed
+- Updated `nixpkgs`, `nix-darwin`, Home Manager, and `rust-overlay` together.
+  The selected nixpkgs-unstable revision still has `cacert` 3.126 and Node.js
+  24.21.0, so the explicit root blacklist remains necessary; embedded trust
+  stores require separate updates.
+- Checked all 30 Nix files for syntax errors and evaluated the system derivation
+  with only `other-nice-tools.nix` disabled for the diagnostic invocation.
+  Full evaluation requires the existing `cabal2nix-teatimer` generator build;
+  import-from-derivation builds were explicitly disabled. No build or activation
+  was run.
+
 ## 2026-10-15
 
 ### Removed

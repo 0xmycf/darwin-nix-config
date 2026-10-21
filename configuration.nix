@@ -1,7 +1,19 @@
-{inputs, ...}: {
-  # List packages installed in system profile. To search by name, run:
-  # $ nix-env -qaP | grep wget
-  environment.systemPackages = [];
+{
+  inputs,
+  pkgs,
+  ...
+}: {
+  # Use Nix curl instead of Apple's curl and its separate CA bundle.
+  environment.systemPackages = [pkgs.curl];
+
+  # Distrust roots on compromised eMudhra intermediate paths.
+  # https://github.com/NixOS/nixpkgs/issues/576485
+  security.pki.caCertificateBlacklist = [
+    "Comodo AAA Services root"
+    "emSign ECC Root CA - G3"
+    "emSign Root CA - C1"
+    "emSign ECC Root CA - C3"
+  ];
 
   # Auto upgrade nix package and the daemon service.
   # services.nix-daemon.enable = true;
