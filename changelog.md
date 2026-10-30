@@ -1,5 +1,12 @@
 # What has changed
 
+## 2026-10-30
+
+### Removed
+
+- Removed `Todoist`
+- Removed `Daisy Disk`, it is now installed through their standalone download.
+
 ## 2026-10-21
 
 ### Added

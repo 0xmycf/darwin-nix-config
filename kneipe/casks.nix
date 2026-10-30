@@ -11,6 +11,7 @@
 
   "linearmouse"
   "obsidian"
+  "daisydisk"
 
   "abue-ammar/tinycast/tinycast"
 
