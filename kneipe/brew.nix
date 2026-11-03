@@ -1,5 +1,5 @@
 #
-# homebrew is still used for casks (gui)
+# Homebrew manages GUI casks and the official Codex CLI binary.
 #
 {...}: {
   nix-homebrew.trust.taps = ["abue-ammar/tinycast"];
@@ -7,6 +7,8 @@
   homebrew = {
     enable = true;
     global.autoUpdate = false;
+    onActivation.autoUpdate = false;
+    onActivation.upgrade = false;
     onActivation.cleanup = "uninstall";
 
     casks = import ./casks.nix;

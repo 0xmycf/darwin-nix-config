@@ -6,20 +6,17 @@
   # Use Nix curl instead of Apple's curl and its separate CA bundle.
   environment.systemPackages = [pkgs.curl];
 
-  # Distrust roots on compromised eMudhra intermediate paths.
+  # Updated nix-darwin handles eMudhra distrust, including the AAA cross-sign.
+  # Do not repeat removed roots here: cacert rejects unknown blacklist entries.
   # https://github.com/NixOS/nixpkgs/issues/576485
-  security.pki.caCertificateBlacklist = [
-    "Comodo AAA Services root"
-    "emSign ECC Root CA - G3"
-    "emSign Root CA - C1"
-    "emSign ECC Root CA - C3"
-  ];
 
-  # Auto upgrade nix package and the daemon service.
-  # services.nix-daemon.enable = true;
-  # nix.package = pkgs.nix;
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";
+
+  networking.applicationFirewall = {
+    enable = true;
+    enableStealthMode = true;
+  };
 
   # Create /etc/zshrc that loads the nix-darwin environment.
   # programs.zsh.enable = true;  # default shell on catalina
@@ -39,7 +36,6 @@
   # if on aarch use aarch64-darwin
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowBroken = true;
 
   nix.gc = {
     automatic = true;

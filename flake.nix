@@ -1,7 +1,8 @@
 {
   description = "Example Darwin system flake";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # Contains the Node.js and Python security releases not yet on unstable.
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
 
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
@@ -21,6 +22,7 @@
 
     janet-lsp = {
       url = "github:0xmycf/nix-janet-lsp-wrapper";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

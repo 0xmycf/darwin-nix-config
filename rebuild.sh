@@ -56,7 +56,7 @@ jj --no-pager diff --git --context 0 'glob:**/*.nix'
 echo "Darwin-Nix Rebuilding..."
 
 # Rebuild, output simplified errors, log trackebacks
-sudo darwin-rebuild switch --flake .?submodules=1#Golden-Delicous || (cat darwin-switch.log | grep --color error && exit 1)
+sudo darwin-rebuild switch --flake .?submodules=1#Golden-Delicous "$@" || (cat darwin-switch.log | grep --color error && exit 1)
 
 # The system profile is root-owned; listing generations also takes its lock.
 current=$(sudo darwin-rebuild --list-generations | grep current)

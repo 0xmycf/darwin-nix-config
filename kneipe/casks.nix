@@ -22,6 +22,7 @@
   "zed"
   "neovide-app"
   "chatgpt"
+  "codex" # official CLI binary; installed and updated manually through Homebrew
 
   "deepl"
   "obs"

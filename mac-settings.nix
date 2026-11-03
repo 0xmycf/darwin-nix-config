@@ -7,6 +7,9 @@
 
   system.primaryUser = "mycf";
 
+  # Install OS updates manually, alongside the manually reviewed flake updates.
+  system.defaults.SoftwareUpdate.AutomaticallyInstallMacOSUpdates = false;
+
   system.defaults.dock = {
     magnification = true;
     largesize = 105;

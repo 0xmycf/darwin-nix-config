@@ -1,5 +1,53 @@
 # What has changed
 
+## 2026-11-04
+
+### Added
+
+- Added `for-future-me.md` with Nix build sandboxing as a deferred topic.
+- Declared Notability, Todoist, and Xcode as managed Mac App Store apps so
+  Homebrew cleanup retains them instead of attempting to uninstall them.
+- Expanded `AGENTS.md`: use jj when available,
+  always update the changelog, and reserve all build activation (including
+  `rebuild.sh`) for the human user. Agents may verify builds without activation.
+
+### Changed
+
+- `rebuild.sh` now forwards arguments to `darwin-rebuild switch`, allowing
+  invocations such as `./rebuild.sh --option sandbox false`. Verified shell
+  syntax with `bash -n`; no rebuild or activation was run.
+- Standardized changelog categories to Added, Changed, and Removed; marked
+  security-related entries with **Security:**.
+- Updated `SECURITY.md` to reflect the removal of the sandbox override.
+
+### Removed
+
+- Removed explicit `nix.settings.sandbox = true`, returning to nix-darwin's
+  default after the system build exceeded macOS's sandbox data size limit
+  (220,999 bytes versus 65,535). No build or activation was run for this change.
+
+## 2026-11-03
+
+### Changed
+
+- **Security:** Updated flake inputs and selected upstream nixpkgs `staging-next` for Node.js
+  24.22.2, Python 3.13.18/3.14.10, and cacert 3.131.1. No local runtime-version
+  overrides or older-runtime fallbacks are used.
+- **Security:** Made janet-lsp follow the main nixpkgs input, removing its separate 2025 pin.
+- **Security:** Replaced the local eMudhra blacklist with the updated nix-darwin mitigation,
+  which also covers the AAA cross-sign and handles roots removed by NSS.
+- **Security:** Enabled the application firewall, stealth mode, and Nix build sandboxing;
+  removed the blanket `allowBroken` permission.
+- **Security:** Explicitly kept Homebrew refresh/upgrades manual and disabled automatic macOS
+  update installation. Builds do not activate these settings or update GUI apps.
+- **Security:** Documented the manual update workflow and trust-store verification.
+- Moved Codex from the Nix source package to the official Homebrew binary cask,
+  avoiding the upstream source package's missing AWS-LC build dependency.
+  Installation and upgrades remain manual.
+- **Security:** Built the complete system without activation. Verified the certificate
+  mitigation offline and with live TLS checks, tested the Python environment,
+  and checked the official Codex archive checksum and CLI version.
+
 ## 2026-10-30
 
 ### Removed
@@ -135,7 +183,7 @@
 - `git` profile for work
 - `vscode` now also has a csv extension in path
 
-### Modified
+### Changed
 
 - `vscode.<foo>` to `vscode.profiles.default.<foo>`
 - `vscode` now uses `pkgs.vscodium` instead
@@ -155,7 +203,7 @@
 
 - `nix-homebrew` to pin homebrew to the flake
 
-### Modified
+### Changed
 
 - Changed system from `x86` to `aarch`
 
