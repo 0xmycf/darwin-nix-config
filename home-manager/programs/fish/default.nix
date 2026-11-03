@@ -73,11 +73,7 @@ in {
       };
       mtt = {
         body = ''
-          set -l now (date +%s)
-
-          for x in $argv;
-            mv $x ${homeDir}/.Trash/$now-$x;
-          end;
+          /usr/bin/osascript -l JavaScript ${./mtt.js} $argv
         '';
       };
       vault-bib = {
