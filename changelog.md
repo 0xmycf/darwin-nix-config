@@ -1,5 +1,12 @@
 # What has changed
 
+## 2026-11-22
+
+### Changed
+
+- Updated the managed LinearMouse configuration to declare the 0.12.0 schema.
+  Validated both existing mouse profiles against the official schema.
+
 ## 2026-11-04
 
 ### Added
