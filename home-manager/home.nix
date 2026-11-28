@@ -51,6 +51,7 @@ in {
 
   home.packages = with pkgs; [
     alejandra # nix formatter
+    nil # nix language server
 
     tldr
 

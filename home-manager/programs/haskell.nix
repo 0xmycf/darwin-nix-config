@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
-    (haskellPackages.ghcWithPackages (pkgs:
+    # GHC 9.14 is required for the HLS (>= 2.15) case-split plugin
+    (haskell.packages.ghc914.ghcWithPackages (pkgs:
       with pkgs; [
         cabal-install
         haskell-language-server

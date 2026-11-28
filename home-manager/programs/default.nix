@@ -7,6 +7,8 @@
     ./git.nix
     ./kitty.nix
     ./haskell.nix
+    ./zed.nix
+    ./claude.nix
   ];
 
   # Saved editor setup; enabling this restores its selected extensions too.

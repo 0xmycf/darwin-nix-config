@@ -49,7 +49,6 @@ in {
 
     extraPackages = with pkgs; [
       nodejs # _20
-      nil
       lua-language-server
       basedpyright # pyright didnt work anymore and I couldn't figure out why
 

@@ -1,0 +1,253 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: Open Default Keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {},
+  },
+  {
+    "context": "(Editor && (showing_code_actions || showing_completions))",
+    "bindings": {
+      "ctrl-j": "editor::ContextMenuNext",
+      "ctrl-k": "editor::ContextMenuPrevious",
+    },
+  },
+  {
+    "bindings": {
+      "f10": "terminal_panel::ToggleFocus",
+      "f8": "outline::Toggle",
+      "f2": "editor::GoToDiagnostic",
+      "shift-f2": "editor::GoToPreviousDiagnostic",
+      "ctrl-t": "project_panel::ToggleFocus",
+      "f1": "workspace::ToggleRightDock",
+      "shift-f1": "workspace::ToggleLeftDock",
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-enter": "editor::AcceptEditPrediction",
+      "shift shift": "command_palette::Toggle",
+      "ctrl-h": "zed::NoAction",
+    },
+  },
+  {
+    // "context": "Editor && !(showing_code_actions || showing_completions)",
+    "context": "editing",
+    "bindings": {
+      "ctrl-k": "zed::NoAction",
+    },
+  },
+  {
+    "context": "Editor || Terminal",
+    "bindings": {
+      "ctrl-shift-r": "task::Spawn",
+      // "ctrl-r": "repl::Run"
+      "ctrl-shift-t": "task::Rerun",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "±": "editor::ShowCompletions",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal || Terminal",
+    "bindings": {
+      "H": "pane::ActivatePreviousItem",
+      "L": "pane::ActivateNextItem",
+    },
+  },
+  {
+    "bindings": {
+      "f3": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "g r": "editor::FindAllReferences",
+      "space q": "editor::Format",
+      "space r n": "editor::Rename",
+      "space a c": "editor::ToggleCodeActions",
+      "space f f": "file_finder::Toggle",
+      "space f g": "workspace::NewSearch",
+    },
+  },
+  {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "shift shift": "command_palette::Toggle",
+      "g /": "pane::DeploySearch",
+      "space f f": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "VimControl && !menu && vim_mode != insert && vim_mode != visual",
+    "bindings": {
+      "g i": "editor::GoToImplementation",
+    },
+  },
+  {
+    "bindings": {
+      "alt-f2": "diagnostics::ToggleWarnings",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "f12": null,
+    },
+  },
+  {
+    "bindings": {
+      "f12": "agent::ToggleFocus",
+    },
+  },
+  {
+    "bindings": {
+      "f11": "outline_panel::ToggleFocus",
+    },
+  },
+  {
+    "context": "((VimControl && !menu) || (!Editor && !Terminal)) && vim_mode != insert",
+    "bindings": {
+      "shift-l": "workspace::ActivateNextPane",
+    },
+  },
+  {
+    "context": "((VimControl && !menu) || (!Editor && !Terminal)) && vim_mode != insert",
+    "bindings": {
+      "shift-h": "workspace::ActivatePreviousPane",
+    },
+  },
+  {
+    "context": "(VimControl && !menu)",
+    "bindings": {
+      "g r n": null,
+    },
+  },
+  {
+    "context": "((vim_mode == normal || vim_mode == visual) || vim_mode == operator)",
+    "bindings": {
+      "g r n": "vim::SelectLargerSyntaxNode",
+    },
+  },
+  {
+    "context": "((vim_mode == normal || vim_mode == visual) || vim_mode == operator)",
+    "bindings": {
+      "g r m": "vim::SelectSmallerSyntaxNode",
+    },
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      "ctrl-l": "pane::ActivateNextItem",
+    },
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      "ctrl-h": "pane::ActivatePreviousItem",
+    },
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      "cmd-shift-p": "pane::TogglePinTab",
+    },
+  },
+  {
+    "context": "(VimControl && !menu)",
+    "bindings": {
+      "ctrl-k": "vim::Up",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-f cmd-shift-j": null,
+    },
+  },
+  {
+    "context": "((VimControl && !menu) || (!Editor && !Terminal))",
+    "bindings": {
+      "ctrl-h": "vim::GoToPreviousTab",
+    },
+  },
+  {
+    "context": "((VimControl && !menu) || (!Editor && !Terminal))",
+    "bindings": {
+      "ctrl-l": "vim::GoToTab",
+    },
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "ctrl-#": "assistant::InlineAssist",
+    },
+  },
+  {
+    "context": "(Editor && !AgentPanel) && vim_mode == normal",
+    "bindings": {
+      "space f i": "outline::Toggle",
+    },
+  },
+  {
+    "context": "vim_mode == normal || vim_mode == visual || vim_mode == operator",
+    "bindings": {
+      "g n n": "vim::SelectNextSyntaxNode",
+    },
+  },
+  {
+    "context": "((vim_mode == helix_normal || vim_mode == helix_select) && !menu) && !AgentPanel && !InlineAssistant",
+    "bindings": {
+      "space f": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "(Editor && mode == full) && (vim_mode == visual || vim_mode == normal)",
+    "bindings": {
+      "space s t": "agent::AddSelectionToThread",
+    },
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-r": "projects::OpenRecent",
+    },
+  },
+  {
+    "context": "vim_mode == normal",
+    "bindings": {
+      "space g p": "editor::GoToPreviousHunk",
+      "space g n": "editor::GoToHunk",
+    },
+  },
+  {
+    "context": "vim_mode == normal",
+    "unbind": {
+      "[ c": "editor::GoToPreviousHunk",
+    },
+  },
+  {
+    "context": "vim_mode == normal",
+    "unbind": {
+      "] c": "editor::GoToHunk",
+    },
+  },
+  {
+    "context": "vim_operator == d",
+    "unbind": {
+      "p": "git::Restore",
+    },
+  },
+]

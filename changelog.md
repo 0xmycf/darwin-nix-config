@@ -1,5 +1,28 @@
 # What has changed
 
+## 2026-11-29
+
+### Added
+
+- Manage the Zed config (`settings.json`, `keymap.json`) and the user-level
+  Claude Code config (`settings.json`, `CLAUDE.md`) via
+  `home-manager/programs/{zed,claude}.nix`. The files live in
+  `home-manager/.config/{zed,claude}` and are linked with out-of-store symlinks
+  (like kitty and nvim), so Zed and Claude Code can still write to them. Only
+  those files are managed; state such as conversations, sessions, caches and
+  backups stays unmanaged. **Security:** the repo copy of the Zed settings has
+  a work-project path rule and commented-out local-LLM examples removed; no
+  tokens or API keys are present.
+
+### Changed
+
+- Haskell: `home-manager/programs/haskell.nix` and the `haskell` and
+  `haskell-simple` flake templates use GHC 9.14 (`haskell.packages.ghc914`),
+  which is needed for the HLS 2.15 case-split plugin. Updated the `nixpkgs`,
+  `home-manager` and `nix-darwin` flake inputs. Evaluated only; GHC 9.14
+  packages are not in the binary cache, so the first rebuild compiles them
+  locally. Not activated.
+
 ## 2026-11-22
 
 ### Changed
